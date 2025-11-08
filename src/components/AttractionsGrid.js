@@ -3,8 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Camera, Coffee, ShoppingBag, Trees, Building } from 'lucide-react';
 import './AttractionsGrid.css';
+import TouristPlaces from './TouristPlaces';
 
 const AttractionsGrid = () => {
+  const [showDivisions, setShowDivisions] = React.useState(false);
+  const [comingSoonFor, setComingSoonFor] = React.useState(null);
+  const [showRajshahi, setShowRajshahi] = React.useState(false);
+
   const attractions = [
     {
       id: 1,
@@ -43,7 +48,7 @@ const AttractionsGrid = () => {
       title: 'Attractions',
       icon: <Camera size={32} />,
       description: 'Must-visit tourist spots',
-      image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop',
+      image: '/paharpur.jpg',
       path: '/attractions'
     },
     {
@@ -79,6 +84,38 @@ const AttractionsGrid = () => {
     }
   };
 
+  const toggleDivisions = () => {
+    setShowDivisions((v) => !v);
+    setComingSoonFor(null);
+  };
+
+  const divisions = [
+    'Dhaka',
+    'Chattogram',
+    'Khulna',
+    'Rajshahi',
+    'Rangpur',
+    'Mymensingh',
+    'Sylhet',
+    'Barishal'
+  ];
+
+  const handleDivisionClick = (division) => {
+    if (division === 'Rajshahi') {
+      setShowRajshahi(true);
+      setShowDivisions(false);
+      setComingSoonFor(null);
+      // Optionally scroll into view
+      setTimeout(() => {
+        const el = document.getElementById('rajshahi-places');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 0);
+    } else {
+      setShowRajshahi(false);
+      setComingSoonFor(division);
+    }
+  };
+
   return (
     <section className="attractions-section">
       <div className="container">
@@ -99,26 +136,72 @@ const AttractionsGrid = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          {attractions.map((attraction) => (
-            <Link
-              key={attraction.id}
-              to={attraction.path}
-              className="attraction-card"
-            >
-              <div className="card-image">
-                <img src={attraction.image} alt={attraction.title} />
-                <div className="card-overlay"></div>
-                <div className="card-icon">{attraction.icon}</div>
-              </div>
-              <div className="card-content">
-                <h3 className="card-title">{attraction.title}</h3>
-                <p className="card-description">{attraction.description}</p>
-                <span className="card-link">Explore →</span>
-              </div>
-            </Link>
-          ))}
+          {attractions.map((attraction) => {
+            const isTouristPlaces = attraction.title === 'Tourist Places';
+            const CardInner = (
+              <>
+                <div className="card-image">
+                  <img src={attraction.image} alt={attraction.title} />
+                  <div className="card-overlay"></div>
+                  <div className="card-icon">{attraction.icon}</div>
+                </div>
+                <div className="card-content">
+                  <h3 className="card-title">{attraction.title}</h3>
+                  <p className="card-description">{attraction.description}</p>
+                  <span className="card-link">{isTouristPlaces ? 'Select Division' : 'Explore →'}</span>
+                </div>
+              </>
+            );
+
+            if (isTouristPlaces) {
+              return (
+                <div
+                  key={attraction.id}
+                  className="attraction-card"
+                  onClick={toggleDivisions}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => (e.key === 'Enter' ? toggleDivisions() : null)}
+                >
+                  {CardInner}
+                </div>
+              );
+            }
+
+            return (
+              <Link key={attraction.id} to={attraction.path} className="attraction-card">
+                {CardInner}
+              </Link>
+            );
+          })}
         </motion.div>
+
+        <div className={`divisions-dropdown ${showDivisions ? 'open' : ''}`}>
+          <button className="dropdown-header" onClick={toggleDivisions} aria-expanded={showDivisions}>
+            Tourist Places ▼
+          </button>
+          {showDivisions && (
+            <div className="dropdown-body">
+              <div className="dropdown-subtitle">Select a Division</div>
+              <ul className="division-list">
+                {divisions.map((d) => (
+                  <li key={d} className="division-item-row">
+                    <button className="division-item" onClick={() => handleDivisionClick(d)}>{d}</button>
+                    {comingSoonFor === d && d !== 'Rajshahi' && (
+                      <span className="coming-soon">Coming Soon…</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
+      {showRajshahi && (
+        <div id="rajshahi-places">
+          <TouristPlaces />
+        </div>
+      )}
     </section>
   );
 };

@@ -45,6 +45,46 @@
   gap: 2rem;
 }
 
+.nav-item.dropdown { position: relative; }
+
+.nav-item.dropdown .nav-link { cursor: default; }
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  background: #fff;
+  border: 1px solid rgba(224, 224, 224, 0.6);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem 0.75rem;
+  z-index: 1200;
+}
+
+.dropdown-header-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-menu ul { list-style: none; margin: 0; padding: 0; }
+.dropdown-item-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover { background: rgba(74, 144, 226, 0.1); }
+.coming-soon { color: var(--primary-color); font-weight: 600; font-size: 0.85rem; }
+
 .nav-link {
   text-decoration: none;
   color: var(--text-secondary);

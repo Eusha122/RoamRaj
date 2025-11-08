@@ -8,6 +8,9 @@ const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
+  const [imageOrientations, setImageOrientations] = useState({});
+  const [imageLoaded, setImageLoaded] = useState({});
+  const [preloaded, setPreloaded] = useState(false);
 
   // Rajshahi local images from public folder
   const slides = [
@@ -23,30 +26,33 @@ const HeroSlider = () => {
       title: 'Paharpur Buddhist Vihara',
       subtitle: 'Ancient Heritage Site'
     },
-    {
-      id: 3,
-      image: '/rajshahi collage.jpg',
-      title: 'Rajshahi College',
-      subtitle: 'Historic Educational Institution'
-    },
-    {
-      id: 4,
-      image: '/street light.jpg',
-      title: 'City Streets',
-      subtitle: 'Vibrant Urban Life'
-    },
-    {
-      id: 5,
-      image: '/rainy day.jpg',
-      title: 'Monsoon Beauty',
-      subtitle: 'Rainy Days in Rajshahi'
-    }
+    // NOTE: Add converted university image (JPG/PNG/WebP) in public and update path below
+    // { id: 3, image: '/Rajshahi_university_paris_road.jpg', title: 'Rajshahi University', subtitle: 'Paris Road' },
   ];
 
   useEffect(() => {
+    // Preload all slide images to reduce white screen between transitions
+    const preload = async () => {
+      await Promise.all(
+        slides.map((s, i) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.src = s.image;
+            img.onload = () => {
+              setImageLoaded((prev) => ({ ...prev, [i]: true }));
+              resolve(true);
+            };
+            img.onerror = () => resolve(false);
+          })
+        )
+      );
+      setPreloaded(true);
+    };
+    preload();
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 10000); // Increased to 10 seconds for better viewing
+    }, 5000); // revert to previous speed
 
     return () => clearInterval(timer);
   }, [slides.length]);
@@ -82,6 +88,15 @@ const HeroSlider = () => {
     }
   };
 
+  const handleImageLoad = (index, event) => {
+    const img = event.target;
+    const isPortrait = img.naturalHeight > img.naturalWidth;
+    setImageOrientations(prev => ({
+      ...prev,
+      [index]: isPortrait ? 'portrait' : 'landscape'
+    }));
+  };
+
   return (
     <section className="hero-slider">
       <div 
@@ -97,10 +112,16 @@ const HeroSlider = () => {
             initial={{ x: '100%', opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '-100%', opacity: 0 }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
           >
-            <div className="slide-image">
-              <img src={slides[currentSlide].image} alt={slides[currentSlide].title} />
+            <div className={`slide-image ${imageOrientations[currentSlide] || ''}`}>
+              <img 
+                src={slides[currentSlide].image} 
+                alt={slides[currentSlide].title}
+                loading="eager"
+                decoding="sync"
+                onLoad={(e) => handleImageLoad(currentSlide, e)}
+              />
               <div className="slide-overlay"></div>
             </div>
             
@@ -108,40 +129,23 @@ const HeroSlider = () => {
               className="slide-content"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.8, duration: 1.2, ease: "easeOut" }}
+              transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
             >
               <motion.h1 
                 className="slide-title"
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1.0, duration: 1.0 }}
+                transition={{ delay: 0.6, duration: 0.8 }}
               >
                 {slides[currentSlide].title}
               </motion.h1>
               
-              <motion.p 
-                className="slide-subtitle"
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1.4, duration: 1.0 }}
+              <Link
+                to="/about-rajshahi"
+                className="btn btn-coming-soon"
               >
-                {slides[currentSlide].subtitle}
-              </motion.p>
-              
-              <motion.div
-                className="slide-description"
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1.8, duration: 1.0 }}
-              >
-                <p>Discover the beauty and culture of Rajshahi, where history meets modern charm. From ancient temples to vibrant markets, experience the best of Bangladesh.</p>
-                <Link
-                  to="/about-rajshahi"
-                  className="btn btn-coming-soon"
-                >
-                  More About Rajshahi
-                </Link>
-              </motion.div>
+                Discover More
+              </Link>
             </motion.div>
           </motion.div>
         </AnimatePresence>

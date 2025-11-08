@@ -1,13 +1,17 @@
 .hero-slider {
   position: relative;
-  height: 100vh;
+  height: calc(100vh - 64px);
   overflow: hidden;
+  margin-top: 8px; /* minimal top gap under navbar on desktop */
+  margin-bottom: 8px; /* minimal bottom gap */
+  width: 100%;
 }
 
 .slider-container {
   position: relative;
   height: 100%;
   width: 100%;
+  overflow: hidden;
 }
 
 .slide {
@@ -16,19 +20,23 @@
   left: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 .slide-image {
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 .slide-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* mobile-first: keep full visibility */
   object-position: center;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .slide-overlay {
@@ -38,50 +46,46 @@
   right: 0;
   bottom: 0;
   background: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.3) 0%,
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
     rgba(0, 0, 0, 0.1) 50%,
-    rgba(74, 144, 226, 0.1) 100%
+    rgba(0, 0, 0, 0.3) 100%
   );
+  pointer-events: none;
 }
 
 .slide-content {
   position: absolute;
-  top: 50%;
+  bottom: 20px;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   text-align: center;
   color: white;
   z-index: 2;
-  max-width: 800px;
-  padding: 0 20px;
+  padding: 12px 16px;
+  max-width: calc(100% - 24px);
+  border-radius: 12px;
 }
 
 .slide-title {
-  font-size: 4rem;
+  font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.slide-subtitle {
-  font-size: 2rem;
-  font-weight: 300;
-  margin-bottom: 2rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  color: #e8f2ff;
+.btn {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
 }
 
-.slide-description {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.slide-description p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  line-height: 1.6;
+.btn:hover {
+  background-color: white;
 }
 
 .slider-arrow {
@@ -91,8 +95,8 @@
   background: rgba(255, 255, 255, 0.2);
   border: none;
   color: white;
-  width: 60px;
-  height: 60px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -105,30 +109,29 @@
 
 .slider-arrow:hover {
   background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-50%) scale(1.05);
 }
 
 .slider-arrow-left {
-  left: 30px;
+  left: 20px;
 }
 
 .slider-arrow-right {
-  right: 30px;
+  right: 20px;
 }
 
 .slider-dots {
   position: absolute;
-  bottom: 30px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 12px;
+  gap: 10px;
   z-index: 3;
 }
 
 .slider-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.4);
@@ -142,63 +145,57 @@
 
 .slider-dot.active {
   background: var(--primary-color);
-  transform: scale(1.2);
 }
 
 @media (max-width: 768px) {
+  .hero-slider {
+    margin-top: 6px; /* Reduced gap for mobile */
+    margin-bottom: 6px; /* Reduced bottom gap */
+    height: 65vh; /* slightly smaller height on phones */
+  }
+
+  .slide-content {
+    bottom: 12px;
+    padding: 10px 12px;
+  }
+
   .slide-title {
-    font-size: 3rem;
+    font-size: 1.8rem;
   }
-  
-  .slide-subtitle {
-    font-size: 1.5rem;
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
   }
-  
-  .slide-description p {
-    font-size: 1.1rem;
-  }
-  
+
   .slider-arrow {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
   }
-  
+
   .slider-arrow-left {
-    left: 20px;
+    left: 10px;
   }
-  
+
   .slider-arrow-right {
-    right: 20px;
+    right: 10px;
+  }
+}
+
+/* Desktop: make image cover to remove side gaps */
+@media (min-width: 769px) {
+  .slide-image img {
+    object-fit: cover; /* fill viewport with no side gaps */
   }
 }
 
 @media (max-width: 480px) {
   .slide-title {
-    font-size: 2.5rem;
+    font-size: 1.5rem;
   }
-  
-  .slide-subtitle {
-    font-size: 1.25rem;
-  }
-  
-  .slide-description p {
-    font-size: 1rem;
-  }
-  
-  .slider-arrow {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .slider-arrow-left {
-    left: 15px;
-  }
-  
-  .slider-arrow-right {
-    right: 15px;
-  }
-  
-  .slider-dots {
-    bottom: 20px;
+
+  .btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
   }
 }

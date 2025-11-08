@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MapPin } from 'lucide-react';
 import './Navbar.css';
@@ -7,7 +7,10 @@ import './Navbar.css';
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isTouristOpen, setIsTouristOpen] = useState(false);
+  const [comingSoonFor, setComingSoonFor] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,8 +26,22 @@ const Navbar = () => {
     { name: 'Events', path: '/events' },
     { name: 'Hire a Guide', path: '/hire-guide' },
     { name: 'Reviews', path: '/reviews' },
-    { name: 'About Rajshahi', path: '/about-rajshahi' }
+    { name: 'About Us', path: '/about-rajshahi' }
   ];
+
+  const divisions = [
+    'Dhaka', 'Chattogram', 'Khulna', 'Rajshahi', 'Rangpur', 'Mymensingh', 'Sylhet', 'Barishal'
+  ];
+
+  const onDivisionClick = (division) => {
+    if (division === 'Rajshahi') {
+      setIsTouristOpen(false);
+      setComingSoonFor(null);
+      navigate('/tourist-places');
+    } else {
+      setComingSoonFor(division);
+    }
+  };
 
   const isActive = (path) => location.pathname === path;
 
@@ -44,20 +61,52 @@ const Navbar = () => {
               transition={{ duration: 0.2 }}
             >
               <MapPin size={28} />
-              <span>RoamRaj</span>
+              <span>GhuroBD</span>
             </motion.div>
           </Link>
 
           <div className="desktop-nav">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              if (item.name === 'Tourist Places') {
+                return (
+                  <div
+                    key={item.name}
+                    className="nav-item dropdown"
+                    onMouseEnter={() => setIsTouristOpen(true)}
+                    onMouseLeave={() => { setIsTouristOpen(false); setComingSoonFor(null); }}
+                  >
+                    <button className={`nav-link ${isActive(item.path) ? 'active' : ''}`}>
+                      {item.name}
+                    </button>
+                    {isTouristOpen && (
+                      <div className="dropdown-menu">
+                        <div className="dropdown-header-text">Select a Division</div>
+                        <ul>
+                          {divisions.map((d) => (
+                            <li key={d} className="dropdown-item-row">
+                              <button className="dropdown-item" onClick={() => onDivisionClick(d)}>{d}</button>
+                              {comingSoonFor === d && d !== 'Rajshahi' && (
+                                <span className="coming-soon">Coming Soon…</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
 
           <motion.button
