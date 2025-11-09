@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/RoamRaj/static/css/main.ddc71fb3.css",
+    "main.js": "/RoamRaj/static/js/main.230d4dd9.js",
+    "index.html": "/RoamRaj/index.html",
+    "main.ddc71fb3.css.map": "/RoamRaj/static/css/main.ddc71fb3.css.map",
+    "main.230d4dd9.js.map": "/RoamRaj/static/js/main.230d4dd9.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ddc71fb3.css",
+    "static/js/main.230d4dd9.js"
+  ]
+}
