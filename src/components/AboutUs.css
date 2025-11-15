@@ -1,0 +1,33 @@
+.aboutus-container {
+
+
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e8f2ff 100%);
+}
+
+.aboutus-hero {
+  padding: 120px 0 40px;
+  text-align: center;
+}
+
+.aboutus-hero h1 {
+  max-width: 900px;
+  margin: 0 auto 12px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.aboutus-subtitle { color: var(--text-secondary); }
+
+.aboutus-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+.aboutus-content p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}

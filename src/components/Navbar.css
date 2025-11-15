@@ -25,6 +25,7 @@
 .logo {
   text-decoration: none;
   color: var(--text-primary);
+  /* return to original positioning */
 }
 
 .logo-icon {
@@ -36,8 +37,10 @@
   color: var(--primary-color);
 }
 
-.logo-icon svg {
-  color: var(--primary-color);
+.logo-img {
+  height: 28px; /* original desktop size */
+  width: auto;
+  display: block;
 }
 
 .desktop-nav {
@@ -47,7 +50,23 @@
 
 .nav-item.dropdown { position: relative; }
 
-.nav-item.dropdown .nav-link { cursor: default; }
+.nav-item.dropdown .nav-link {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dropdown-indicator {
+  font-size: 0.6rem;
+  line-height: 1;
+}
 
 .dropdown-menu {
   position: absolute;
@@ -84,6 +103,14 @@
 
 .dropdown-item:hover { background: rgba(74, 144, 226, 0.1); }
 .coming-soon { color: var(--primary-color); font-weight: 600; font-size: 0.85rem; }
+
+.active-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #1DB954;
+  border-radius: 50%;
+}
 
 .nav-link {
   text-decoration: none;
@@ -146,14 +173,40 @@
   border-top: 1px solid rgba(224, 224, 224, 0.3);
 }
 
+.mobile-dropdown-menu {
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-top: 1px solid rgba(224,224,224,0.3);
+}
+
+.mobile-dropdown-item-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+.mobile-dropdown-item {
+  background: none; border: none; text-align: left; width: 100%;
+  padding: 8px 10px; border-radius: 8px; color: var(--text-primary);
+}
+.mobile-dropdown-item:hover { background: rgba(74, 144, 226, 0.1); }
+
 .mobile-nav-link {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
   padding: 1rem;
   text-decoration: none;
   color: var(--text-secondary);
   font-weight: 500;
+  font-size: 1rem;
   transition: var(--transition);
   border-bottom: 1px solid rgba(224, 224, 224, 0.3);
+  /* Normalize button look when this class is applied to a <button> */
+  background: transparent;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  line-height: 1.5;
+  box-sizing: border-box;
+  text-align: left;
 }
 
 .mobile-nav-link:hover {
@@ -193,8 +246,5 @@
     font-size: 1.1rem;
   }
   
-  .logo-icon svg {
-    width: 24px;
-    height: 24px;
-  }
+  .logo-img { height: 24px; }
 }

@@ -12,22 +12,41 @@ const HeroSlider = () => {
   const [imageLoaded, setImageLoaded] = useState({});
   const [preloaded, setPreloaded] = useState(false);
 
-  // Rajshahi local images from public folder
+  // Helper to build public asset URLs (handles non-root deployments)
+  const asset = (name) => `${process.env.PUBLIC_URL || ''}/${name}`;
+
+  // Slide images from public folder
   const slides = [
     {
       id: 1,
-      image: '/Main city.jpg',
+      image: asset('Main city.jpg'),
       title: 'Rajshahi City',
       subtitle: 'The Silk City of Bangladesh'
     },
     {
       id: 2,
-      image: '/paharpur.jpg',
-      title: 'Paharpur Buddhist Vihara',
+      image: asset('paharpur.jpg'),
+      title: 'Paharpur, Rajshahi',
       subtitle: 'Ancient Heritage Site'
     },
-    // NOTE: Add converted university image (JPG/PNG/WebP) in public and update path below
-    // { id: 3, image: '/Rajshahi_university_paris_road.jpg', title: 'Rajshahi University', subtitle: 'Paris Road' },
+    {
+      id: 3,
+      image: asset('sundarban.jpg'),
+      title: 'Sundarban, Sylhet',
+      subtitle: 'The Largest Mangrove Forest'
+    },
+    {
+      id: 4,
+      image: asset('Mymensingh_Shashi Lodge.jpg'),
+      title: 'Shashi Lodge, Mymensingh',
+      subtitle: 'Historic Architecture'
+    },
+    {
+      id: 5,
+      image: asset('sylhet Jaflong.jpg'),
+      title: 'Jaflong, Sylhet',
+      subtitle: 'River and Hillscape'
+    }
   ];
 
   useEffect(() => {

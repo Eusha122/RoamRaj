@@ -1,13 +1,13 @@
 import React from 'react';
 import HeroSlider from './HeroSlider';
-import AttractionsGrid from './AttractionsGrid';
+import DivisionsGrid from './DivisionsGrid';
 import './HomePage.css';
 
 const HomePage = () => {
   return (
     <div className="home-page">
       <HeroSlider />
-      <AttractionsGrid />
+      <DivisionsGrid />
     </div>
   );
 };

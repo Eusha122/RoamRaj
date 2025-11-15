@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, MapPin } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isTouristOpen, setIsTouristOpen] = useState(false);
-  const [comingSoonFor, setComingSoonFor] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -26,7 +25,7 @@ const Navbar = () => {
     { name: 'Events', path: '/events' },
     { name: 'Hire a Guide', path: '/hire-guide' },
     { name: 'Reviews', path: '/reviews' },
-    { name: 'About Us', path: '/about-rajshahi' }
+    { name: 'Contact Us', path: '/contact' }
   ];
 
   const divisions = [
@@ -36,14 +35,12 @@ const Navbar = () => {
   const onDivisionClick = (division) => {
     if (division === 'Rajshahi') {
       setIsTouristOpen(false);
-      setComingSoonFor(null);
-      navigate('/tourist-places');
-    } else {
-      setComingSoonFor(division);
+      setIsMenuOpen(false);
+      navigate('/tourist-places/rajshahi');
     }
   };
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => location.pathname.startsWith(path);
 
   return (
     <motion.nav 
@@ -60,8 +57,11 @@ const Navbar = () => {
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >
-              <MapPin size={28} />
-              <span>GhuroBD</span>
+              <img
+                className="logo-img"
+                src={`${process.env.PUBLIC_URL || ''}/logos/LOGO (2).png`}
+                alt="GhuroBD logo"
+              />
             </motion.div>
           </Link>
 
@@ -73,10 +73,19 @@ const Navbar = () => {
                     key={item.name}
                     className="nav-item dropdown"
                     onMouseEnter={() => setIsTouristOpen(true)}
-                    onMouseLeave={() => { setIsTouristOpen(false); setComingSoonFor(null); }}
+                    onMouseLeave={() => { setIsTouristOpen(false); }}
                   >
-                    <button className={`nav-link ${isActive(item.path) ? 'active' : ''}`}>
+                    <button
+                      className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
+                      onClick={() => setIsTouristOpen((v) => !v)}
+                    >
                       {item.name}
+                      <motion.span 
+                        className="dropdown-indicator"
+                        animate={{ rotate: isTouristOpen ? 180 : 0 }}
+                      >
+                        ▼
+                      </motion.span>
                     </button>
                     {isTouristOpen && (
                       <div className="dropdown-menu">
@@ -85,7 +94,9 @@ const Navbar = () => {
                           {divisions.map((d) => (
                             <li key={d} className="dropdown-item-row">
                               <button className="dropdown-item" onClick={() => onDivisionClick(d)}>{d}</button>
-                              {comingSoonFor === d && d !== 'Rajshahi' && (
+                              {d === 'Rajshahi' ? (
+                                <span className="active-dot" aria-label="active" />
+                              ) : (
                                 <span className="coming-soon">Coming Soon…</span>
                               )}
                             </li>
@@ -150,16 +161,50 @@ const Navbar = () => {
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
             >
-              {navItems.map((item, index) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`mobile-nav-link ${isActive(item.path) ? 'active' : ''}`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                if (item.name === 'Tourist Places') {
+                  return (
+                    <div key={item.name} className="mobile-dropdown">
+                      <button
+                        className={`mobile-nav-link ${isActive(item.path) ? 'active' : ''}`}
+                        onClick={() => setIsTouristOpen((v) => !v)}
+                      >
+                        {item.name}
+                        <motion.span 
+                          className="dropdown-indicator"
+                          animate={{ rotate: isTouristOpen ? 180 : 0 }}
+                        >
+                          ▼
+                        </motion.span>
+                      </button>
+                      {isTouristOpen && (
+                        <div className="mobile-dropdown-menu">
+                          {divisions.map((d) => (
+                            <div key={d} className="mobile-dropdown-item-row">
+                              <button className="mobile-dropdown-item" onClick={() => onDivisionClick(d)}>{d}</button>
+                              {d === 'Rajshahi' ? (
+                                <span className="active-dot" aria-label="active" />
+                              ) : (
+                                <span className="coming-soon">Coming Soon…</span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`mobile-nav-link ${isActive(item.path) ? 'active' : ''}`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>

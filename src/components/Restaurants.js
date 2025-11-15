@@ -101,7 +101,7 @@ const Restaurants = () => {
         transition={{ duration: 0.8 }}
       >
         <div className="hero-content">
-          <Link to="/tourist-places" className="back-button">
+          <Link to="/tourist-places/rajshahi" className="back-button">
             <ArrowLeft size={20} />
             Back to Tourist Places
           </Link>
